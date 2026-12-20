@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weeper League historia</title>
+<meta name="claude:search" content="Fantasy football -keeper-liigan historiasivusto kuudelta kaudelta, tumma ilme fantasy-sovellusten tapaan. Sijoitukset kausittain viivakaaviona, mestarit ja finaalit, kaikkien aikojen taulukko joukkueiden logoineen, onnimittari, ennätykset, keskinäiset ottelut ja joukkuekortit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1421;--panel:#161d2d;--row:#1a2234;--line:#252e42;--ink:#f3f6fb;--mute:#8e9ab0;--teal:#1fc8b4;--sel:#1d4a53;--gold:#f6c343;--win:#2fd18c;--loss:#ff5d64}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:8px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:70ch;color:var(--mute);margin:0 0 22px}
+.scroll{overflow-x:auto}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;flex:none;object-fit:cover;vertical-align:middle;font-size:12px;font-weight:700;color:#0f1421}
+.who{display:inline-flex;align-items:center;gap:10px}
+.pos{color:var(--win);font-weight:600}.neg{color:var(--loss);font-weight:600}
+.cup{display:inline-block;min-width:1.7em;text-align:center;background:var(--gold);color:#1b1404;border-radius:6px;font-weight:700;padding:0 5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;padding:14px 0;white-space:nowrap}
+.brand b{color:var(--teal)}
+.tabs{display:flex;gap:4px 22px;flex:1;overflow-x:auto}
+.tabs a{flex:none;color:var(--mute);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.12em;padding:16px 0 13px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink);border-bottom-color:var(--teal)}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+.hero .kick{color:var(--teal);font-weight:600;margin:0 0 8px}
+.hero .sub{max-width:62ch;color:var(--mute);margin:14px 0 22px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.figs div{background:var(--panel);border-radius:12px;padding:14px 16px}
+.figs b{display:block;font-size:clamp(28px,3.6vw,38px);font-weight:700;line-height:1.1}
+.figs span{font-size:13px;color:var(--mute)}
+.field{background:var(--panel);border-radius:14px;padding:12px 0 8px}
+#bump{display:block;width:100%;height:clamp(380px,50vw,490px)}
+.legend{font-size:14px;color:var(--mute);margin:10px 0 0}
+.me{background:var(--panel);border-radius:14px;padding:16px;margin:0 0 18px}
+.me .meQ{margin:0 0 12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 5px;border:1px solid var(--line);background:var(--row);border-radius:999px;cursor:pointer;font-size:13.5px;font-weight:500}
+.chips button .av{width:32px;height:32px}
+.chips button[aria-pressed=true]{background:var(--sel);border-color:var(--teal);font-weight:700}
+.lp{margin-top:28px;padding-top:26px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:start}
+.lp>.av{width:76px;height:76px;font-size:24px}
+.lp .k{margin:0 0 6px;color:var(--teal);font-weight:600;font-size:14px}
+.lp h2{font-size:clamp(28px,4vw,44px);margin:0 0 12px;max-width:22ch}
+.lp .t{margin:0;max-width:66ch;color:#c9d2e0}
+.lp .st{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lp .st span{background:var(--row);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mute)}
+.lp .st b{color:var(--ink)}
+@media(max-width:600px){.lp{grid-template-columns:minmax(0,1fr)}.lp>.av{width:56px;height:56px}}
+.tip{position:fixed;pointer-events:none;z-index:9;background:#232c40;color:#fff;font-size:13.5px;line-height:1.4;padding:8px 11px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .12s;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+</style>
+<nav class="top band" style="padding-block:0" aria-label="Osiot">
+ <div class="wrap"><span class="brand">Weeper <b>League</b></span>
+  <div class="tabs"><a href="#mestarit">MESTARIT</a><a href="#taulukko">TAULUKKO</a><a href="#tuuri">ONNIMITTARI</a><a href="#ennatykset">ENNÄTYKSET</a><a href="#keskinaiset">KESKINÄISET</a><a href="#joukkueet">JOUKKUEET</a></div>
+ </div>
+</nav>
+<header class="band hero" id="alku">
+ <div class="wrap">
+  <p class="kick">Kaudet 2021–2026</p>
+  <h1>Runkosarjan voittaja on voittanut mestaruuden vain kerran viidestä</h1>
+  <p class="sub">Weeper Leaguessa kuka tahansa voi voittaa. Mestarit ovat tulleet runkosarjan sijoilta 2, 6, 3, 5 ja 1, playoff-otteluista lähes puolet on mennyt huonommin sijoittuneelle, ja runkosarjan peleistä joka neljäs on ratkennut alle kymmenellä pisteellä. Alla on liigan koko historia viikko viikolta, Sleeperin datasta laskettuna.</p>
+  <div class="figs">
+   <div><b class="num" id="fFin"></b><span>eri joukkuetta finaalissa viidellä kaudella</span></div>
+   <div><b class="num" id="fPo"></b><span>joukkuetta käynyt playoffeissa</span></div>
+   <div><b class="num" id="fUps"></b><span>playoff-ottelua voitti huonommin sijoittunut</span></div>
+   <div><b class="num" id="fClose"></b><span>runkosarjan peleistä ratkesi alle 10 pisteellä</span></div>
+  </div>
+  <div class="me"><p class="meQ" id="meQ">Kuka sinä olet? Valitse oma joukkueesi, niin sivu korostaa sen kaikkialla.</p><div class="chips" id="chips" role="group" aria-label="Oma joukkue"></div><div class="lp" id="lp" hidden></div></div>
+  <div class="field"><svg id="bump" role="img" aria-label="Joukkueiden loppusijoitukset kausittain"></svg></div>
+  <p class="legend">Loppusijoitus kausittain playoffien jälkeen. 2026 näyttää runkosarjan sijan, koska playoffit ovat kesken. Valitse joukkue viivasta, taulukosta tai joukkuekorteista.</p>
+ </div>
+</header>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<style>
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:start}
+.ch{background:var(--row);border-radius:14px;padding:16px}
+.ch .y{font-size:clamp(30px,3.4vw,38px);font-weight:700;line-height:1;color:var(--gold)}
+.ch.live .y{color:var(--mute)}
+.ch .n{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;line-height:1.25;margin:14px 0 8px;cursor:pointer}
+.ch .n .av{width:44px;height:44px;font-size:15px}
+.ch .n:hover span:last-child{text-decoration:underline}
+.ch .m{font-size:13px;color:var(--mute)}
+.ch .sc{display:inline-block;margin-top:10px;font-weight:600;background:var(--bg);padding:3px 10px;border-radius:999px;font-size:13px}
+.ch ol{margin:12px 0 0;padding-left:20px;font-size:13px}
+.ch ol .num{white-space:nowrap;color:var(--mute)}
+</style>
+<section class="band alt" id="mestarit">
+ <div class="wrap">
+  <h2>Mestarit</h2>
+  <p class="lede">Viisi mestaruutta on jakautunut kolmelle joukkueelle. Janfredo's Midgets voitti kolme putkeen 2022–2024, joka kerta runkosarjan sijoilta 3–6.</p>
+  <div class="champs" id="champs"></div>
+ </div>
+</section>
+
+<style>
+.tb{background:var(--panel);border-radius:14px;padding:6px 10px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+#tbl th:nth-child(2),#tbl td:nth-child(2){text-align:left}
+#tbl{font-size:14.5px}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;font-weight:500;color:var(--mute)}
+thead th button{all:unset;cursor:pointer;padding:6px 0}
+thead th button:focus-visible{outline:3px solid var(--teal)}
+thead th[aria-sort] button{color:var(--ink);font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:last-child td{border-bottom:0}
+#tbl tbody tr:hover{background:var(--row)}
+#tbl tbody tr.on{background:var(--sel)}
+.rk{color:var(--mute);width:2em}
+.tn b{display:block;font-weight:600;line-height:1.2}
+.tn small{color:var(--mute);font-size:12.5px}
+</style>
+<section class="band" id="taulukko">
+ <div class="wrap">
+  <h2>Kaikkien aikojen taulukko</h2>
+  <p class="lede">Runkosarjat 2021–2026. Sijoituskeskiarvo lasketaan viidestä valmiista kaudesta. All-play kertoo, kuinka suuren osan peleistä joukkue olisi voittanut, jos se olisi pelannut joka viikko kaikkia muita vastaan. Lajittele sarakkeen otsikosta.</p>
+  <div class="tb scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.seg button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--row);border-radius:999px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.luck{display:grid;gap:6px}
+.lr{display:grid;grid-template-columns:minmax(0,15em) 1fr minmax(0,12em);gap:12px;align-items:center;font-size:14.5px;cursor:pointer;padding:4px 8px;border-radius:10px}
+.lr:hover{background:var(--row)}
+.lr.on{background:var(--sel)}
+.lr .ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .ln .av{width:26px;height:26px;font-size:10px}
+.lb{position:relative;height:22px}
+.lb::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px solid var(--line)}
+.lb i{position:absolute;top:4px;height:14px;border-radius:4px}
+.lr .lv{font-size:13px;color:var(--mute);text-align:right}
+.lr .lv b{color:var(--ink);font-size:14.5px}
+.lax{display:grid;grid-template-columns:minmax(0,15em) 1fr minmax(0,12em);gap:12px;font-size:13px;color:var(--mute);margin-top:8px;padding:0 8px}
+.lax div{display:flex;justify-content:space-between}
+@media(max-width:600px){.lr,.lax{grid-template-columns:minmax(0,8.5em) 1fr minmax(0,4em)}.lr .lv small{display:none}.lr .ln .av{display:none}}
+</style>
+<section class="band alt" id="tuuri">
+ <div class="wrap">
+  <h2>Onnimittari: kuka on voittanut tuurilla</h2>
+  <p class="lede">Tuuri tarkoittaa toteutuneiden voittojen ja all-play-odotusarvon erotusta. Plus tarkoittaa, että joukkue on voittanut enemmän kuin pisteet ennustavat, koska vastustaja on sattunut olemaan huonolla viikolla. Ylöjärvi, Petalax ja Hermanni ovat saaneet kuuden kauden aikana noin viisi ylimääräistä voittoa. Nummela ja Dark Helmets ovat menettäneet suunnilleen saman verran.</p>
+  <div class="seg" id="luckSeg" role="group" aria-label="Kausi"></div>
+  <div class="luck" id="luck"></div>
+  <div class="lax"><span></span><div><span>Huono tuuri</span><span>Hyvä tuuri</span></div><span></span></div>
+ </div>
+</section>
+
+<style>
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-bottom:34px}
+.rc{background:var(--panel);border-radius:14px;padding:18px}
+.rc .v{font-size:clamp(34px,4vw,44px);font-weight:700;line-height:1;color:var(--teal)}
+.rc .k{font-weight:600;margin:10px 0 4px}
+.rc .d{font-size:13.5px;color:var(--mute);line-height:1.45}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 40px}
+.tops h3{font-size:22px;margin-bottom:12px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 4.4em;gap:5px 10px;align-items:center;font-size:13.5px;margin-bottom:8px}
+.br .bt{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px}
+.br .bt span:last-child{color:var(--mute);white-space:nowrap}
+.br .bb{height:8px;background:var(--line);border-radius:4px}
+.br .bb i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.br .bv{text-align:right;font-weight:600}
+.tops .lo .bb i{background:var(--loss)}
+</style>
+<section class="band" id="ennatykset">
+ <div class="wrap">
+  <h2>Ennätykset</h2>
+  <p class="lede">Mukana runkosarja ja varsinaiset playoff-ottelut. Häviäjien kaavion (toilet bowl) pelit on jätetty pois.</p>
+  <div class="recs" id="recs"></div>
+  <div class="tops"><div><h3>Kovimmat viikot</h3><div id="top10"></div></div><div class="lo"><h3>Heikoimmat viikot</h3><div id="bot10"></div></div></div>
+ </div>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:0 0 22px}
+.facts div{background:var(--row);border-radius:14px;padding:16px;font-size:14px;color:var(--mute)}
+.facts b{display:block;font-size:30px;font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:4px}
+.h2h{font-size:13px;border-collapse:separate;border-spacing:3px}
+.h2h th,.h2h td{padding:6px 5px;text-align:center;border:0;border-radius:6px}
+.h2h thead th{writing-mode:vertical-rl;transform:rotate(180deg);height:200px;vertical-align:bottom;text-align:left;font-weight:500;color:var(--mute)}
+.h2h tbody th{text-align:left;font-weight:600;white-space:nowrap;padding-right:10px;background:var(--panel);position:sticky;left:0;z-index:1}
+.h2h td{min-width:44px;font-weight:600;cursor:default}
+.h2h td.x{background:transparent}
+.h2h tr.hl th{color:var(--teal)}
+.h2h tr.hl td{outline:2px solid var(--teal);outline-offset:-2px}
+.h2hnote{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="band alt" id="keskinaiset">
+ <div class="wrap">
+  <h2>Keskinäiset ottelut</h2>
+  <p class="lede">Rivin joukkueen voitot ja tappiot sarakkeen joukkuetta vastaan, runkosarja ja playoffit yhteensä. Mitä vihreämpi ruutu, sitä parempi saldo riville.</p>
+  <div class="facts" id="facts"></div>
+  <div class="scroll"><table class="h2h" id="h2h"></table></div>
+  <p class="h2hnote">Valitun joukkueen rivi on korostettu.</p>
+ </div>
+</section>
+
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.pick label{font-weight:600}
+.pick select{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--row);max-width:100%}
+.tc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 32px}
+@media(max-width:860px){.tc{grid-template-columns:minmax(0,1fr)}}
+.tcl{background:var(--panel);border-radius:14px;padding:20px}
+.tch{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.tch .av{width:84px;height:84px;font-size:26px}
+.tc h3{font-size:clamp(26px,3.4vw,34px)}
+.tc .hd{color:var(--mute);margin:4px 0 0;font-size:14px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:18px 0}
+.kv div{background:var(--row);border-radius:10px;padding:10px 12px}
+.kv b{display:block;font-size:26px;font-weight:700;line-height:1.1}
+.kv span{font-size:12.5px;color:var(--mute)}
+.notes{display:grid;gap:8px;font-size:14px}
+.notes p{margin:0}
+.notes strong{font-weight:600}
+.seasons td:nth-child(2){text-align:left;white-space:normal}
+</style>
+<section class="band" id="joukkueet">
+ <div class="wrap">
+  <h2>Joukkuekortit</h2>
+  <p class="lede">Jokaisen managerin koko historia: nimet, kaudet, paras ja huonoin viikko sekä se joukkue, jota vastaan ei vain tunnu onnistuvan.</p>
+  <div class="pick"><label for="teamSel">Joukkue</label><select id="teamSel"></select></div>
+  <div class="tc" id="card"></div>
+ </div>
+</section>
+
+<style>
+.kings{display:grid;gap:6px}
+.kg{display:grid;grid-template-columns:minmax(0,15em) 1fr 1fr;gap:12px;align-items:center;font-size:14.5px}
+.kg .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kg .nm .av{width:26px;height:26px;font-size:10px}
+.kg .b{display:flex;align-items:center;gap:8px;font-size:13px}
+.kg .b i{height:12px;border-radius:4px;background:var(--win)}
+.kg .b.l i{background:var(--loss)}
+.kh{display:grid;grid-template-columns:minmax(0,15em) 1fr 1fr;gap:12px;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
+@media(max-width:600px){.kg,.kh{grid-template-columns:minmax(0,8.5em) 1fr 1fr}.kg .nm .av{display:none}}
+</style>
+<section class="band alt" id="viikko">
+ <div class="wrap">
+  <h2>Viikon kovin ja viikon heikoin</h2>
+  <p class="lede">Kuinka monta kertaa joukkue on tehnyt viikon eniten tai vähiten pisteitä koko liigassa, runkosarjaviikoilla 2021–2026.</p>
+  <div class="kh"><span></span><span>Viikon kovin</span><span>Viikon heikoin</span></div>
+  <div class="kings" id="kings"></div>
+ </div>
+</section>
+
+<style>
+footer{font-size:13px;color:var(--mute)}
+footer p{max-width:80ch;margin:0 0 8px}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <p>Lähde: Sleeperin liigadata (kaudet 2021–2026, haettu joulukuussa 2026). Kauden pisteet ja ennätykset ovat Sleeperin virallisia lukuja. Loppusijoitukset on luettu Sleeperin playoff-kaavioista, ja runkosarjan sija määräytyy voittojen ja sitten pisteiden mukaan.</p>
+  <p>Kausi 2026 on mukana runkosarjan osalta. Joukkueet näkyvät nykyisellä nimellään, ja vanhat nimet löytyvät joukkuekorteista. Logot ovat joukkueiden Sleeper-kuvia, ja ilman omaa logoa oleville on tehty nimikirjaimista tunnus.</p>
+ </div>
+</footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const O=D.owners,S=D.seasons,AT=D.alltime,R=D.rec,AV=D.av||{};
+const N=i=>O[i].name;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(n,d=2)=>Number(n).toLocaleString('fi-FI',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(n,d=2)=>(n>0?'+':'')+f(n,d);
+const $=id=>document.getElementById(id);
+const done=S.filter(s=>s.done),cur=S[S.length-1];
+const kindTxt={reg:'runkosarja',po:'playoffit',place:'sijoitusottelu',final:'finaali'};
+const when=(s,wk,k)=>`${s}, viikko ${wk}${k&&k!=='reg'?' ('+kindTxt[k]+')':''}`;
+const PAL=['#1fc8b4','#f6c343','#7aa2ff','#ff8a5b','#c58bff','#5fd38d','#ff6fa8','#4cc3ff','#e0d35a','#ff9f43','#9ad0ff','#b8e986'];
+const ini=i=>N(i).replace(/'s\b/,'').split(/\s+/).filter(w=>/^[A-Za-zÅÄÖåäö]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+const av=i=>AV[i]?`<img class="av" src="${AV[i]}" alt="">`:`<span class="av" style="background:${PAL[i%PAL.length]}" aria-hidden="true">${esc(ini(i))}</span>`;
+const who=i=>`<span class="who">${av(i)}<span>${esc(N(i))}</span></span>`;
+let me=null;try{const v=localStorage.getItem('weeper-me');if(v!==null&&O[+v])me=+v}catch(e){}
+let sel=me!==null?me:AT.slice().sort((a,b)=>b.titles-a.titles||a.avgPlace-b.avgPlace)[0].o;
+const listeners=[];
+const select=i=>{sel=i;listeners.forEach(fn=>fn())};
+const shortN=i=>N(i).replace(/ Football Team$/,'').replace(/ (Midgets|Bogeys|Playboys|Bonfires|Dominoes|Widowmakers|Lemonaders|Helmets)$/,m=>m===' Helmets'?m:'');
+$('chips').innerHTML=O.map((o,i)=>i).sort((a,b)=>N(a).localeCompare(N(b),'fi')).map(i=>`<button data-i="${i}" aria-pressed="false">${av(i)}<span>${esc(shortN(i))}</span></button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=+b.dataset.i;try{localStorage.setItem('weeper-me',me)}catch(e){}select(me)});
+function drawMe(){
+ [...$('chips').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===me));
+ if(me===null)return;
+ const a=AT.find(a=>a.o===me),rank=AT.slice().sort((x,y)=>x.avgPlace-y.avgPlace).findIndex(x=>x.o===me)+1,t=cur.teams.find(t=>t.o===me),lp=(D.loppi||{})[O[me].handle];
+ $('meQ').textContent='Oma joukkueesi (vaihda tarvittaessa)';
+ const el=$('lp');el.hidden=false;
+ el.innerHTML=`${av(me)}<div><p class="k">${esc(N(me))}</p>${lp?`<h2>${esc(lp[0])}</h2><p class="t">${esc(lp[1])}</p>`:''}<div class="st"><span>Mestaruudet <b>${a.titles}</b></span><span>Keskisija <b>${f(a.avgPlace,1)}</b> (liigan ${rank}.)</span><span>Runkosarjat <b>${a.w}–${a.l}</b></span><span>Tuuri <b>${sg(a.luck,1)}</b></span><span>${cur.y}: runkosarjan <b>${t.seed}.</b>, ${t.po?'playoffeissa':'ei playoffeissa'}</span></div></div>`;
+}
+listeners.push(drawMe);
+
+const L=D.league;
+$('fFin').textContent=L.finalists;
+$('fPo').textContent=L.poTeams+'/'+L.teams;
+$('fUps').textContent=L.upsets+'/'+L.poGames;
+$('fClose').textContent=f(100*L.close/L.reg,0)+' %';
+
+const tip=$('tip');
+const showTip=(e,html)=>{tip.innerHTML=html;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'};
+const hideTip=()=>{tip.style.opacity=0};
+
+/* bump chart */
+const svg=$('bump');
+const pos=O.map((_,i)=>S.map(s=>{const t=s.teams.find(t=>t.o===i);return s.done?t.place:t.seed}));
+let hov=null;
+function drawBump(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const narrow=W<560,lw=narrow?100:220,ml=narrow?28:44,mt=36,mb=16,ar=narrow?0:11;
+ const x=j=>ml+j*(W-ml-lw-14)/(S.length-1),y=p=>mt+(p-1)*(H-mt-mb)/11;
+ const short=n=>narrow?n.split(' ')[0].replace(/'s$/,''):n;
+ let g='';
+ S.forEach((s,j)=>{g+=`<line x1="${x(j)}" x2="${x(j)}" y1="${mt-12}" y2="${H-4}" stroke="#2a3449" stroke-width="2" ${s.done?'':'stroke-dasharray="6 6"'}/>`;
+  g+=`<text x="${x(j)}" y="18" fill="${s.done?'#f3f6fb':'#8e9ab0'}" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="${narrow?13:15}">${s.y}${s.done?'':'*'}</text>`});
+ for(let p=1;p<=12;p++)g+=`<text x="${ml-14}" y="${y(p)+4}" fill="#8e9ab0" text-anchor="end" font-size="12" font-family="Poppins,sans-serif">${p}</text>`;
+ const order=O.map((_,i)=>i).sort((a,b)=>(a===sel)-(b===sel)||(a===hov)-(b===hov));
+ order.forEach(i=>{
+  const P=pos[i],on=i===sel,hv=i===hov,last=P.length-1;
+  const pts=P.slice(0,last).map((p,j)=>`${x(j)},${y(p)}`).join(' ');
+  const col=on?'#1fc8b4':hv?'#f3f6fb':'rgba(243,246,251,.22)',w=on?4.5:hv?3.5:2;
+  g+=`<g class="bl" data-i="${i}" style="cursor:pointer">`;
+  g+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  g+=`<line x1="${x(last-1)}" y1="${y(P[last-1])}" x2="${x(last)}" y2="${y(P[last])}" stroke="${col}" stroke-width="${w}" stroke-dasharray="5 5"/>`;
+  g+=`<polyline points="${P.map((p,j)=>`${x(j)},${y(p)}`).join(' ')}" fill="none" stroke="transparent" stroke-width="14"/>`;
+  P.forEach((p,j)=>{const champ=done[j]&&p===1&&S[j].done;g+=on||hv?`<circle cx="${x(j)}" cy="${y(p)}" r="${on?11:9}" fill="${on?'#1fc8b4':'#f3f6fb'}" data-j="${j}"/><text x="${x(j)}" y="${y(p)+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f1421" pointer-events="none" font-family="Poppins,sans-serif">${p}</text>`:`<circle cx="${x(j)}" cy="${y(p)}" r="${champ?5:3.5}" fill="${champ?'#f6c343':col}" data-j="${j}"/>`});
+  const lx=x(last)+16,ly=y(P[last]);
+  if(ar){g+=AV[i]?`<image href="${AV[i]}" x="${lx}" y="${ly-ar}" width="${2*ar}" height="${2*ar}"/>`:`<circle cx="${lx+ar}" cy="${ly}" r="${ar}" fill="${PAL[i%PAL.length]}"/><text x="${lx+ar}" y="${ly+3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="#0f1421" font-family="Poppins,sans-serif">${esc(ini(i))}</text>`}
+  g+=`<text x="${lx+(ar?2*ar+8:0)}" y="${ly+4}" fill="${on?'#1fc8b4':hv?'#f3f6fb':'#b6c0d2'}" font-size="${narrow?11.5:13}" font-weight="${on||hv?700:500}" font-family="Poppins,sans-serif">${esc(short(N(i)))}</text></g>`;
+ });
+ svg.innerHTML=g;
+}
+svg.addEventListener('mousemove',e=>{const gEl=e.target.closest('.bl');if(!gEl){if(hov!==null){hov=null;drawBump()}hideTip();return}
+ const i=+gEl.dataset.i;if(hov!==i){hov=i;drawBump()}
+ const j=e.target.dataset.j;if(j!==undefined){const s=S[j],t=s.teams.find(t=>t.o===i);showTip(e,`<b>${esc(N(i))}</b><br>${s.y}: ${s.done?t.place+'. sija':'runkosarjan '+t.seed+'.'}<br>${t.w}–${t.l}, ${f(t.pf)} p`)}else showTip(e,`<b>${esc(N(i))}</b>`)});
+svg.addEventListener('mouseleave',()=>{hov=null;hideTip();drawBump()});
+svg.addEventListener('click',e=>{const gEl=e.target.closest('.bl');if(gEl)select(+gEl.dataset.i)});
+const roB=new ResizeObserver(drawBump);roB.observe(svg);
+listeners.push(drawBump);
+
+/* champions */
+$('champs').innerHTML=done.map(s=>{const c=s.teams[0],ru=s.teams[1],fn=s.final;const cp=fn.a===c.o?fn.ap:fn.bp,rp=fn.a===c.o?fn.bp:fn.ap;
+ return `<div class="ch"><div class="y">${s.y}</div><div class="n" data-i="${c.o}">${av(c.o)}<span>${esc(N(c.o))}</span></div><div class="m">Runkosarjan ${c.seed}. · ${c.w}–${c.l}</div><div class="m">Finaalissa ${esc(N(ru.o))}</div><span class="sc num">${f(cp)} – ${f(rp)}</span></div>`}).join('')+
+ `<div class="ch live"><div class="y">${cur.y}</div><div class="n" style="cursor:default">Playoffit käynnissä</div><div class="m">Runkosarjan kärki</div><ol>${cur.teams.slice(0,6).map(t=>`<li>${esc(N(t.o))} <span class="num">${t.w}–${t.l}</span></li>`).join('')}</ol></div>`;
+$('champs').addEventListener('click',e=>{const n=e.target.closest('.n[data-i]');if(n){select(+n.dataset.i);$('joukkueet').scrollIntoView()}});
+
+/* all-time table */
+const cols=[
+ {k:'name',l:'Joukkue',v:a=>N(a.o),h:a=>`<span class="who">${av(a.o)}<span class="tn"><b>${esc(N(a.o))}</b><small>@${esc(O[a.o].handle)}</small></span></span>`},
+ {k:'w',l:'V–T',v:a=>a.w,h:a=>`${a.w}–${a.l}`},
+ {k:'pct',l:'Voitto-%',v:a=>a.w/(a.w+a.l),h:a=>f(100*a.w/(a.w+a.l),1)},
+ {k:'pf',l:'PF',v:a=>a.pf,h:a=>f(a.pf)},
+ {k:'pa',l:'PA',v:a=>a.pa,h:a=>f(a.pa)},
+ {k:'titles',l:'Mestaruudet',v:a=>a.titles,h:a=>a.titles?`<span class="cup">${a.titles}</span>`:'–'},
+ {k:'finals',l:'Finaalit',v:a=>a.finals,h:a=>a.finals||'–'},
+ {k:'po',l:'Playoffit',v:a=>a.po,h:a=>a.po},
+ {k:'pw',l:'Playoff V–T',v:a=>a.pw-a.pl,h:a=>a.pw+a.pl?`${a.pw}–${a.pl}`:'–'},
+ {k:'avg',l:'Ka. sija',v:a=>-a.avgPlace,h:a=>f(a.avgPlace,1)},
+ {k:'ap',l:'All-play %',v:a=>a.apw/(a.apw+a.apl),h:a=>f(100*a.apw/(a.apw+a.apl),1)},
+ {k:'luck',l:'Tuuri',v:a=>a.luck,h:a=>`<span class="${a.luck>0?'pos':'neg'}">${sg(a.luck,1)}</span>`}];
+let sortK='avg',sortD=-1;
+function drawTable(){
+ const t=$('tbl');
+ t.tHead.innerHTML='<tr><th class="rk">#</th>'+cols.map(c=>`<th ${c.k===sortK?`aria-sort="${sortD<0?'descending':'ascending'}"`:''}><button data-k="${c.k}">${c.l}${c.k===sortK?(sortD<0?' ↓':' ↑'):''}</button></th>`).join('')+'</tr>';
+ const c=cols.find(c=>c.k===sortK);
+ const rows=AT.slice().sort((a,b)=>{const x=c.v(a),y=c.v(b);return (typeof x==='string'?x.localeCompare(y,'fi'):x-y)*sortD});
+ t.tBodies[0].innerHTML=rows.map((a,n)=>`<tr data-i="${a.o}" class="${a.o===sel?'on':''}"><td class="rk num">${n+1}</td>${cols.map(c=>`<td class="num">${c.h(a)}</td>`).join('')}</tr>`).join('');
+}
+$('tbl').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){const k=b.dataset.k;if(k===sortK)sortD=-sortD;else{sortK=k;sortD=k==='name'?1:-1}drawTable();return}
+ const tr=e.target.closest('tr[data-i]');if(tr)select(+tr.dataset.i)});
+listeners.push(drawTable);drawTable();
+
+/* luck */
+let luckS='all';
+$('luckSeg').innerHTML=[['all','Kaikki'],...S.map(s=>[String(s.y),String(s.y)])].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===luckS}">${l}</button>`).join('');
+$('luckSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;luckS=b.dataset.k;[...$('luckSeg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawLuck()});
+function drawLuck(){
+ const rows=luckS==='all'?AT.map(a=>({o:a.o,luck:a.luck,w:a.w,l:a.l,xw:a.xw})):S.find(s=>String(s.y)===luckS).teams.map(t=>({o:t.o,luck:t.luck,w:t.w,l:t.l,xw:t.xw}));
+ rows.sort((a,b)=>b.luck-a.luck);
+ const mx=Math.max(...rows.map(r=>Math.abs(r.luck)),1);
+ $('luck').innerHTML=rows.map(r=>{const w=Math.abs(r.luck)/mx*50;return `<div class="lr${r.o===sel?' on':''}" data-i="${r.o}"><span class="ln">${who(r.o)}</span><div class="lb"><i style="${r.luck>=0?`left:50%;width:${w}%;background:var(--win)`:`right:50%;width:${w}%;background:var(--loss)`}"></i></div><span class="lv num"><b>${sg(r.luck,1)}</b> <small>${r.w}–${r.l}, odotus ${f(r.xw,1)}</small></span></div>`}).join('');
+}
+$('luck').addEventListener('click',e=>{const r=e.target.closest('.lr');if(r)select(+r.dataset.i)});
+listeners.push(drawLuck);drawLuck();
+
+/* records */
+const gm=g=>`${esc(N(g.a))} vs ${esc(N(g.b))}, ${when(g.s,g.wk,g.k)}`;
+const st=R.winStreak,ls=R.loseStreak;
+const recs=[
+ {v:f(R.high.ap),k:'Kovin viikko',d:`${esc(N(R.high.a))} vs ${esc(N(R.high.b))} (${f(R.high.bp)}), ${when(R.high.s,R.high.wk,R.high.k)}`},
+ {v:f(R.low.ap),k:'Heikoin viikko',d:`${esc(N(R.low.a))} vs ${esc(N(R.low.b))} (${f(R.low.bp)}), ${when(R.low.s,R.low.wk,R.low.k)}`},
+ {v:'+'+f(R.blowout.ap-R.blowout.bp),k:'Suurin murskavoitto',d:`${gm(R.blowout)}: ${f(R.blowout.ap)}–${f(R.blowout.bp)}`},
+ {v:f(R.close.ap-R.close.bp),k:'Tiukin ottelu',d:`${gm(R.close)}: ${f(R.close.ap)}–${f(R.close.bp)}`},
+ {v:f(R.bestLoss.bp),k:'Kovin tappio',d:`${esc(N(R.bestLoss.b))} hävisi tällä tuloksella, kun vastassa oli ${esc(N(R.bestLoss.a))} (${f(R.bestLoss.ap)}), ${when(R.bestLoss.s,R.bestLoss.wk,R.bestLoss.k)}`},
+ {v:f(R.worstWin.ap),k:'Heikoin voitto',d:`${gm(R.worstWin)}: ${f(R.worstWin.ap)}–${f(R.worstWin.bp)}`},
+ {v:st.n,k:'Pisin voittoputki',d:`${esc(N(st.o))}, kaudella ${st.span[0][0]} viikolta ${st.span[0][1]} kauteen ${st.span[1][0]} viikolle ${st.span[1][1]} (runkosarja)`},
+ {v:ls.n,k:'Pisin tappioputki',d:`${esc(N(ls.o))}, ${ls.span[0][0]} viikot ${ls.span[0][1]}–${ls.span[1][1]}`},
+ {v:f(R.seasonPF[0].v),k:'Kovin kausi',d:`${esc(N(R.seasonPF[0].o))} ${R.seasonPF[0].s} (${R.seasonPF[0].w}–${R.seasonPF[0].l}). Toiseksi kovin on saman joukkueen ${R.seasonPF[1].s}.`},
+ {v:f(R.seasonPFlow[0].v),k:'Heikoin kausi',d:`${esc(N(R.seasonPFlow[0].o))} ${R.seasonPFlow[0].s} (${R.seasonPFlow[0].w}–${R.seasonPFlow[0].l})`},
+ {v:sg(R.luckiest[0].v,1),k:'Tuurisin kausi',d:`${esc(N(R.luckiest[0].o))} ${R.luckiest[0].s}: ${R.luckiest[0].w}–${R.luckiest[0].l}, vaikka pisteet ennustivat ${f(R.luckiest[0].xw,1)} voittoa`},
+ {v:f(R.unluckiest[0].v,1),k:'Epäonnisin kausi',d:`${esc(N(R.unluckiest[0].o))} ${R.unluckiest[0].s}: ${R.unluckiest[0].w}–${R.unluckiest[0].l}, vaikka pisteet ennustivat ${f(R.unluckiest[0].xw,1)} voittoa`}];
+$('recs').innerHTML=recs.map(r=>`<div class="rc"><div class="v num">${r.v}</div><div class="k">${r.k}</div><div class="d">${r.d}</div></div>`).join('');
+const bars=(list,mx)=>list.map(g=>`<div class="br"><div class="bt"><span>${esc(N(g.a))}</span><span>${when(g.s,g.wk,g.k)}</span></div><div class="bb"><i style="width:${g.ap/mx*100}%"></i></div><span class="bv num">${f(g.ap)}</span></div>`).join('');
+$('top10').innerHTML=bars(R.top10,R.top10[0].ap);
+$('bot10').innerHTML=bars(R.bottom10,R.top10[0].ap);
+
+/* head to head */
+const H=D.h2h,ord=AT.slice().sort((a,b)=>a.avgPlace-b.avgPlace).map(a=>a.o);
+let best=null,most=null;
+for(let i=0;i<O.length;i++)for(let j=0;j<O.length;j++){if(i===j)continue;const[w,l]=H[i][j];
+ if(!best||w-l>best.d||(w-l===best.d&&l<best.l))best={i,j,w,l,d:w-l};
+ if(i<j&&(!most||w+l>most.n))most={i,j,w,l,n:w+l}}
+$('facts').innerHTML=`<div><b class="num">${best.w}–${best.l}</b>${esc(N(best.i))} vastaan ${esc(N(best.j))}: liigan yksipuolisin keskinäinen sarja.</div><div><b class="num">${most.w}–${most.l}</b>${esc(N(most.i))} ja ${esc(N(most.j))} ovat kohdanneet useimmin, ${most.n} kertaa.</div>`;
+function drawH2H(){
+ $('h2h').innerHTML=`<thead><tr><th style="writing-mode:horizontal-tb;transform:none;height:auto"></th>${ord.map(j=>`<th>${esc(N(j))}</th>`).join('')}</tr></thead><tbody>${ord.map(i=>`<tr${i===sel?' class="hl"':''}><th>${esc(N(i))}</th>${ord.map(j=>{if(i===j)return '<td class="x"></td>';const[w,l]=H[i][j],p=w+l?w/(w+l):.5;
+  const c=p>=.5?`color-mix(in srgb,var(--win) ${Math.round((p-.5)*150)}%,var(--row))`:`color-mix(in srgb,var(--loss) ${Math.round((.5-p)*150)}%,var(--row))`;
+  return `<td class="num" style="background:${c};color:${Math.abs(p-.5)>.3?'#0f1421':'inherit'}" title="${esc(N(i))} vs ${esc(N(j))}: ${w}–${l}">${w}–${l}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+}
+listeners.push(drawH2H);drawH2H();
+
+/* team card */
+const ts=$('teamSel');
+ts.innerHTML=O.map((o,i)=>i).sort((a,b)=>N(a).localeCompare(N(b),'fi')).map(i=>`<option value="${i}">${esc(N(i))}</option>`).join('');
+ts.addEventListener('change',()=>select(+ts.value));
+function drawCard(){
+ ts.value=sel;const o=O[sel],a=AT.find(a=>a.o===sel),c=D.cards[sel];
+ const names=o.names.map(n=>`${esc(n.name)} (${n.from===n.to?n.from:n.from+'–'+n.to})`).join(', ');
+ const rows=S.map(s=>{const t=s.teams.find(t=>t.o===sel);return `<tr><td>${s.y}</td><td>${esc(t.name)}</td><td class="num">${t.w}–${t.l}</td><td class="num">${f(t.pf)}</td><td class="num">${t.seed}.</td><td class="num">${s.done?(t.place===1?'<span class="cup">1.</span>':t.place+'.'):'kesken'}</td><td class="num"><span class="${t.luck>0?'pos':'neg'}">${sg(t.luck,1)}</span></td></tr>`}).join('');
+ const opp=(x,txt)=>`<strong>${txt}:</strong> ${esc(N(x.o))}, saldo ${x.w}–${x.l}`;
+ $('card').innerHTML=`<div class="tcl"><div class="tch">${av(sel)}<div><h3>${esc(o.name)}</h3><p class="hd">@${esc(o.handle)}</p></div></div>${o.names.length>1?`<p class="hd">Aiemmat nimet: ${names}</p>`:''}
+  <div class="kv"><div><b class="num">${a.titles}</b><span>mestaruutta</span></div><div><b class="num">${a.w}–${a.l}</b><span>runkosarja</span></div><div><b class="num">${f(a.avgPlace,1)}</b><span>keskisija</span></div><div><b class="num">${a.po}/${S.length}</b><span>playoffeihin</span></div></div>
+  <div class="notes"><p><strong>Paras viikko:</strong> ${f(c.best.p)} vs ${esc(N(c.best.opp))}, ${when(c.best.s,c.best.wk,c.best.k)}</p><p><strong>Heikoin viikko:</strong> ${f(c.worst.p)} vs ${esc(N(c.worst.opp))}, ${when(c.worst.s,c.worst.wk,c.worst.k)}</p><p>${opp(c.nemesis,'Arkkivihollinen')}</p><p>${opp(c.victim,'Lempivastustaja')}</p><p><strong>Pisimmät putket:</strong> ${c.streak.w} voittoa ja ${c.streak.l} tappiota peräkkäin</p><p><strong>Viikon kovin</strong> ${a.hi} kertaa, <strong>viikon heikoin</strong> ${a.lo} kertaa</p></div></div>
+  <div class="tb scroll"><table class="seasons"><thead><tr><th>Kausi</th><th style="text-align:left">Nimi</th><th>V–T</th><th>PF</th><th>Runkos.</th><th>Lopuksi</th><th>Tuuri</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+listeners.push(drawCard);drawCard();
+
+/* weekly kings */
+const mk=Math.max(...AT.map(a=>Math.max(a.hi,a.lo)));
+function drawKings(){
+ $('kings').innerHTML=AT.slice().sort((a,b)=>b.hi-a.hi||a.lo-b.lo).map(a=>`<div class="kg"><span class="nm"${a.o===sel?' style="color:var(--teal);font-weight:700"':''}>${who(a.o)}</span><span class="b"><i style="width:${a.hi/mk*80}%"></i>${a.hi}</span><span class="b l"><i style="width:${a.lo/mk*80}%"></i>${a.lo}</span></div>`).join('');
+}
+listeners.push(drawKings);drawKings();
+drawMe();
+}
+</script>
+</body>
+</html>
