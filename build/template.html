@@ -415,7 +415,7 @@ const recs=[
  {v:ls.n,k:'Pisin tappioputki',d:`${esc(N(ls.o))}, ${ls.span[0][0]} viikot ${ls.span[0][1]}–${ls.span[1][1]}`},
  {v:f(R.seasonPF[0].v),k:'Kovin kausi',d:`${esc(N(R.seasonPF[0].o))} ${R.seasonPF[0].s} (${R.seasonPF[0].w}–${R.seasonPF[0].l}). Toiseksi kovin on saman joukkueen ${R.seasonPF[1].s}.`},
  {v:f(R.seasonPFlow[0].v),k:'Heikoin kausi',d:`${esc(N(R.seasonPFlow[0].o))} ${R.seasonPFlow[0].s} (${R.seasonPFlow[0].w}–${R.seasonPFlow[0].l})`},
- {v:sg(R.luckiest[0].v,1),k:'Tuurisin kausi',d:`${esc(N(R.luckiest[0].o))} ${R.luckiest[0].s}: ${R.luckiest[0].w}–${R.luckiest[0].l}, vaikka pisteet ennustivat ${f(R.luckiest[0].xw,1)} voittoa`},
+ {v:sg(R.luckiest[0].v,1),k:'Onnekkain kausi',d:`${esc(N(R.luckiest[0].o))} ${R.luckiest[0].s}: ${R.luckiest[0].w}–${R.luckiest[0].l}, vaikka pisteet ennustivat ${f(R.luckiest[0].xw,1)} voittoa`},
  {v:f(R.unluckiest[0].v,1),k:'Epäonnisin kausi',d:`${esc(N(R.unluckiest[0].o))} ${R.unluckiest[0].s}: ${R.unluckiest[0].w}–${R.unluckiest[0].l}, vaikka pisteet ennustivat ${f(R.unluckiest[0].xw,1)} voittoa`}];
 $('recs').innerHTML=recs.map(r=>`<div class="rc"><div class="v num">${r.v}</div><div class="k">${r.k}</div><div class="d">${r.d}</div></div>`).join('');
 const bars=(list,mx)=>list.map(g=>`<div class="br"><div class="bt"><span>${esc(N(g.a))}</span><span>${when(g.s,g.wk,g.k)}</span></div><div class="bb"><i style="width:${g.ap/mx*100}%"></i></div><span class="bv num">${f(g.ap)}</span></div>`).join('');
