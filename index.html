@@ -68,7 +68,7 @@ button,select{font:inherit;color:inherit}
 </style>
 <nav class="top band" style="padding-block:0" aria-label="Osiot">
  <div class="wrap"><span class="brand">Weeper <b>League</b></span>
-  <div class="tabs"><a href="#mestarit">MESTARIT</a><a href="#taulukko">TAULUKKO</a><a href="#tuuri">ONNIMITTARI</a><a href="#ennatykset">ENNÄTYKSET</a><a href="#keskinaiset">KESKINÄISET</a><a href="#joukkueet">JOUKKUEET</a></div>
+  <div class="tabs"><a href="#mestarit">MESTARIT</a><a href="#taulukko">TAULUKKO</a><a href="#tuuri">ONNIMITTARI</a><a href="#ennatykset">ENNÄTYKSET</a><a href="#keskinaiset">KESKINÄISET</a><a href="#joukkueet">JOUKKUEET</a><a href="#kaudet">KAUDET</a></div>
  </div>
 </nav>
 <header class="band hero" id="alku">
@@ -253,6 +253,21 @@ thead th button[title]{text-decoration:underline dotted var(--mute);text-underli
 </section>
 
 <style>
+.mdesc{color:var(--mute);font-size:14.5px;max-width:70ch;margin:0 0 14px;min-height:2.6em}
+.mchart{background:var(--bg);border-radius:14px;padding:12px 0 8px}
+#met{display:block;width:100%;height:clamp(360px,46vw,460px)}
+</style>
+<section class="band alt" id="kaudet">
+ <div class="wrap">
+  <h2>Kausi kausittain</h2>
+  <p class="lede">Miten joukkueiden luvut ovat kehittyneet vuodesta toiseen. Valitse tilasto napeista. Katkoviiva näyttää liigan keskitason, ja valittu joukkue korostuu turkoosina. Kausi 2026 on mukana runkosarjan osalta.</p>
+  <div class="seg" id="metSeg" role="group" aria-label="Tilasto"></div>
+  <p class="mdesc" id="metDesc"></p>
+  <div class="mchart"><svg id="met" role="img" aria-label="Valittu tilasto kausittain"></svg></div>
+ </div>
+</section>
+
+<style>
 .kings{display:grid;gap:6px}
 .kg{display:grid;grid-template-columns:minmax(0,15em) 1fr 1fr;gap:12px;align-items:center;font-size:14.5px}
 .kg .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -263,7 +278,7 @@ thead th button[title]{text-decoration:underline dotted var(--mute);text-underli
 .kh{display:grid;grid-template-columns:minmax(0,15em) 1fr 1fr;gap:12px;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
 @media(max-width:600px){.kg,.kh{grid-template-columns:minmax(0,8.5em) 1fr 1fr}.kg .nm .av{display:none}}
 </style>
-<section class="band alt" id="viikko">
+<section class="band" id="viikko">
  <div class="wrap">
   <h2>Viikon kovin ja viikon heikoin</h2>
   <p class="lede">Kuinka monta kertaa joukkue on tehnyt viikon eniten tai vähiten pisteitä koko liigassa, runkosarjaviikoilla 2021–2026.</p>
@@ -273,7 +288,7 @@ thead th button[title]{text-decoration:underline dotted var(--mute);text-underli
 </section>
 
 <style>
-footer{font-size:13px;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 footer p{max-width:80ch;margin:0 0 8px}
 </style>
 <footer class="band">
@@ -459,6 +474,62 @@ function drawCard(){
   <div class="tb scroll"><table class="seasons"><thead><tr><th>Kausi</th><th style="text-align:left">Nimi</th><th>V–T</th><th>PF</th><th>PA</th><th>Runkos.</th><th>Lopuksi</th><th>Tuuri</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 listeners.push(drawCard);drawCard();
+
+/* season metrics */
+const MET=[
+ {k:'pf',l:'PF',v:t=>t.pf,fmt:v=>f(v)+' p',tick:v=>f(v,0),avg:true,d:'Runkosarjassa tehdyt pisteet. Liigan pistetaso vaihtelee kausittain, joten vertaa joukkuetta katkoviivaan eli liigan keskiarvoon.'},
+ {k:'pa',l:'PA',v:t=>t.pa,fmt:v=>f(v)+' p',tick:v=>f(v,0),avg:true,d:'Vastustajien tekemät pisteet. Tähän joukkue ei voi itse vaikuttaa: korkea PA tarkoittaa, että vastustajat sattuivat pelaamaan kovia viikkoja juuri sitä vastaan.'},
+ {k:'ap',l:'All-play %',v:t=>100*t.apw/(t.apw+t.apl),fmt:v=>f(v,1)+' %',tick:v=>f(v,0)+' %',ref:50,d:'Osuus voitoista, jos joukkue olisi pelannut joka viikko kaikkia muita vastaan. Mittaa pistetehoa ilman otteluohjelman tuuria, ja 50 % on liigan keskitaso.'},
+ {k:'w',l:'Voitot',v:t=>t.w,fmt:v=>v+' voittoa',tick:v=>f(v,0),ref:7,d:'Runkosarjan voitot 14 ottelusta. Katkoviiva on 7 voittoa eli tasan puolet.'},
+ {k:'luck',l:'Tuuri',v:t=>t.luck,fmt:v=>sg(v,1)+' voittoa',tick:v=>sg(v,0),ref:0,d:'Toteutuneet voitot miinus all-play-prosentin perusteella odotetut voitot. Yli nollan joukkue voitti enemmän kuin pisteet ennustivat.'},
+ {k:'seed',l:'Runkosarjan sija',v:t=>t.seed,fmt:v=>v+'.',tick:v=>v,inv:true,d:'Sija runkosarjan päätteeksi voittojen ja sitten pisteiden mukaan, ennen playoffeja.'}];
+let metK='pf',mhov=null;
+const msvg=$('met');
+$('metSeg').innerHTML=MET.map(m=>`<button data-k="${m.k}" aria-pressed="${m.k===metK}">${m.l}</button>`).join('');
+$('metSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;metK=b.dataset.k;[...$('metSeg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawMet()});
+const nice=x=>{const e=10**Math.floor(Math.log10(x)),m=x/e;return (m<1.5?1:m<3?2:m<7?5:10)*e};
+function drawMet(){
+ const m=MET.find(m=>m.k===metK);$('metDesc').textContent=m.d;
+ const W=msvg.clientWidth,H=msvg.clientHeight;if(!W)return;
+ const narrow=W<560,lw=narrow?100:220,ml=narrow?44:66,mt=36,mb=16,ar=narrow?0:11;
+ const val=O.map((_,i)=>S.map(s=>m.v(s.teams.find(t=>t.o===i))));
+ const avg=m.avg?S.map(s=>s.teams.reduce((a,t)=>a+m.v(t),0)/s.teams.length):m.ref!==undefined?S.map(()=>m.ref):null;
+ let lo,hi,ticks;
+ if(m.inv){lo=1;hi=12;ticks=[1,3,6,9,12]}else{const all=val.flat().concat(avg||[]);lo=Math.min(...all);hi=Math.max(...all);const st=nice((hi-lo)/4);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;ticks=[];for(let v=lo;v<=hi+st/2;v+=st)ticks.push(+v.toFixed(6))}
+ const x=j=>ml+j*(W-ml-lw-14)/(S.length-1);
+ const y=v=>m.inv?mt+(v-1)*(H-mt-mb)/11:mt+(hi-v)*(H-mt-mb)/(hi-lo);
+ const short=n=>narrow?n.split(' ')[0].replace(/'s$/,''):n;
+ let g='';
+ ticks.forEach(t=>{g+=`<line x1="${ml-6}" x2="${W-lw}" y1="${y(t)}" y2="${y(t)}" stroke="#222b3e"/><text x="${ml-12}" y="${y(t)+4}" fill="#8e9ab0" text-anchor="end" font-size="12" font-family="Poppins,sans-serif">${esc(m.tick(t))}</text>`});
+ S.forEach((s,j)=>{g+=`<text x="${x(j)}" y="18" fill="#f3f6fb" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="${narrow?13:15}">${s.y}</text>`});
+ if(avg)g+=`<polyline points="${avg.map((v,j)=>`${x(j)},${y(v)}`).join(' ')}" fill="none" stroke="#f6c343" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/><text x="${x(0)+8}" y="${y(avg[0])-9}" fill="#f6c343" font-size="11.5" font-family="Poppins,sans-serif">${m.avg?'liigan ka.':'keskitaso'}</text>`;
+ // end labels: spread to avoid overlap
+ const last=S.length-1,ends=O.map((_,i)=>({i,y:y(val[i][last])})).sort((a,b)=>a.y-b.y),gap=narrow?17:22;
+ for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<gap)ends[k].y=ends[k-1].y+gap;
+ const over=ends[ends.length-1].y-(H-mb+4);if(over>0)ends.forEach(e=>e.y-=over);
+ for(let k=ends.length-2;k>=0;k--)if(ends[k+1].y-ends[k].y<gap)ends[k].y=ends[k+1].y-gap;
+ const ly=Object.fromEntries(ends.map(e=>[e.i,e.y]));
+ const order=O.map((_,i)=>i).sort((a,b)=>(a===sel)-(b===sel)||(a===mhov)-(b===mhov));
+ order.forEach(i=>{
+  const V=val[i],on=i===sel,hv=i===mhov;
+  const col=on?'#1fc8b4':hv?'#f3f6fb':'rgba(243,246,251,.2)',w=on?4.5:hv?3.5:2;
+  const pts=V.map((v,j)=>`${x(j)},${y(v)}`).join(' ');
+  g+=`<g class="ml" data-i="${i}" style="cursor:pointer"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="transparent" stroke-width="14"/>`;
+  V.forEach((v,j)=>{g+=`<circle cx="${x(j)}" cy="${y(v)}" r="${on||hv?6:3.5}" fill="${on?'#1fc8b4':hv?'#f3f6fb':col}" data-j="${j}"/>`});
+  const lx=x(last)+16,yy=ly[i];
+  if(on||hv)g+=`<line x1="${x(last)+6}" y1="${y(V[last])}" x2="${lx-2}" y2="${yy}" stroke="${col}" stroke-width="1.5"/>`;
+  if(ar){g+=AV[i]?`<image href="${AV[i]}" x="${lx}" y="${yy-ar}" width="${2*ar}" height="${2*ar}"/>`:`<circle cx="${lx+ar}" cy="${yy}" r="${ar}" fill="${PAL[i%PAL.length]}"/><text x="${lx+ar}" y="${yy+3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="#0f1421" font-family="Poppins,sans-serif">${esc(ini(i))}</text>`}
+  g+=`<text x="${lx+(ar?2*ar+8:0)}" y="${yy+4}" fill="${on?'#1fc8b4':hv?'#f3f6fb':'#b6c0d2'}" font-size="${narrow?11.5:13}" font-weight="${on||hv?700:500}" font-family="Poppins,sans-serif">${esc(short(N(i)))}</text></g>`;
+ });
+ msvg.innerHTML=g;
+}
+msvg.addEventListener('mousemove',e=>{const gEl=e.target.closest('.ml');if(!gEl){if(mhov!==null){mhov=null;drawMet()}hideTip();return}
+ const i=+gEl.dataset.i;if(mhov!==i){mhov=i;drawMet()}
+ const j=e.target.dataset.j,m=MET.find(m=>m.k===metK);if(j!==undefined){const s=S[j],t=s.teams.find(t=>t.o===i);showTip(e,`<b>${esc(N(i))}</b><br>${s.y}: ${esc(m.fmt(m.v(t)))}<br>${t.w}–${t.l}, runkosarjan ${t.seed}.`)}else showTip(e,`<b>${esc(N(i))}</b>`)});
+msvg.addEventListener('mouseleave',()=>{mhov=null;hideTip();drawMet()});
+msvg.addEventListener('click',e=>{const gEl=e.target.closest('.ml');if(gEl)select(+gEl.dataset.i)});
+const roM=new ResizeObserver(drawMet);roM.observe(msvg);
+listeners.push(drawMet);
 
 /* weekly kings */
 const mk=Math.max(...AT.map(a=>Math.max(a.hi,a.lo)));
