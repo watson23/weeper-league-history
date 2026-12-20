@@ -150,7 +150,8 @@ x = max(games, key=lambda g: g['ap'] + g['bp']); rec['combined'] = gl(*win(x))
 x = min(games, key=lambda g: g['ap'] + g['bp']); rec['combinedLow'] = gl(*win(x))
 losers = [(min(g['ap'], g['bp']), g) for g in games if g['ap'] != g['bp']]
 x = max(losers, key=lambda z: z[0]); rec['bestLoss'] = gl(*win(x[1]))
-x = min(losers, key=lambda z: z[0]); rec['worstWin'] = gl(*win(x[1]))
+winners = [(max(g['ap'], g['bp']), g) for g in games if g['ap'] != g['bp']]
+x = min(winners, key=lambda z: z[0]); rec['worstWin'] = gl(*win(x[1]))
 # top-10 weekly scores
 top10 = sorted(allteam, key=lambda z: -z[0])[:10]
 bottom10 = sorted(allteam, key=lambda z: z[0])[:10]
