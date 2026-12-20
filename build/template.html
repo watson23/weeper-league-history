@@ -126,14 +126,22 @@ tbody tr:last-child td{border-bottom:0}
 #tbl tbody tr:hover{background:var(--row)}
 #tbl tbody tr.on{background:var(--sel)}
 .rk{color:var(--mute);width:2em}
+.tnote{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px 32px;margin-top:16px;font-size:14px;color:var(--mute)}
+.tnote p{margin:0}
+.tnote b{color:var(--ink)}
+thead th button[title]{text-decoration:underline dotted var(--mute);text-underline-offset:4px}
 .tn b{display:block;font-weight:600;line-height:1.2}
 .tn small{color:var(--mute);font-size:12.5px}
 </style>
 <section class="band" id="taulukko">
  <div class="wrap">
   <h2>Kaikkien aikojen taulukko</h2>
-  <p class="lede">Runkosarjat 2021–2026. Sijoituskeskiarvo lasketaan viidestä valmiista kaudesta. All-play kertoo, kuinka suuren osan peleistä joukkue olisi voittanut, jos se olisi pelannut joka viikko kaikkia muita vastaan. Lajittele sarakkeen otsikosta.</p>
+  <p class="lede">Runkosarjat 2021–2026. Sijoituskeskiarvo lasketaan viidestä valmiista kaudesta. Lajittele sarakkeen otsikosta.</p>
   <div class="tb scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  <div class="tnote">
+   <p><b>All-play-%</b> kertoo, kuinka suuren osan peleistä joukkue olisi voittanut, jos se olisi pelannut joka viikko kaikkia muita 11 joukkuetta vastaan, eikä vain yhtä vastustajaa. Jos teit viikon kolmanneksi eniten pisteitä, sen viikon all-play-saldo on 9–2. Kaikkien runkosarjaviikkojen saldot yhteen laskettuna saadaan prosentti. Se mittaa pelkkää pistetehoa ilman otteluohjelman tuuria: 50 % on liigan keskitaso.</p>
+   <p><b>Tuuri</b> on toteutuneiden voittojen ja all-play-prosentin perusteella odotettujen voittojen erotus. +5 tarkoittaa, että joukkue on voittanut viisi peliä enemmän kuin sen pisteet ennustavat, koska vastustajat ovat sattuneet olemaan huonolla viikolla juuri sitä vastaan pelatessaan.</p>
+  </div>
  </div>
 </section>
 
@@ -374,12 +382,12 @@ const cols=[
  {k:'po',l:'Playoffit',v:a=>a.po,h:a=>a.po},
  {k:'pw',l:'Playoff V–T',v:a=>a.pw-a.pl,h:a=>a.pw+a.pl?`${a.pw}–${a.pl}`:'–'},
  {k:'avg',l:'Ka. sija',v:a=>-a.avgPlace,h:a=>f(a.avgPlace,1)},
- {k:'ap',l:'All-play %',v:a=>a.apw/(a.apw+a.apl),h:a=>f(100*a.apw/(a.apw+a.apl),1)},
- {k:'luck',l:'Tuuri',v:a=>a.luck,h:a=>`<span class="${a.luck>0?'pos':'neg'}">${sg(a.luck,1)}</span>`}];
+ {k:'ap',l:'All-play %',t:'Osuus voitoista, jos joukkue olisi pelannut joka viikko kaikkia muita vastaan. Selitys taulukon alla.',v:a=>a.apw/(a.apw+a.apl),h:a=>f(100*a.apw/(a.apw+a.apl),1)},
+ {k:'luck',l:'Tuuri',t:'Toteutuneet voitot miinus pisteiden perusteella odotetut voitot. Selitys taulukon alla.',v:a=>a.luck,h:a=>`<span class="${a.luck>0?'pos':'neg'}">${sg(a.luck,1)}</span>`}];
 let sortK='avg',sortD=-1;
 function drawTable(){
  const t=$('tbl');
- t.tHead.innerHTML='<tr><th class="rk">#</th>'+cols.map(c=>`<th ${c.k===sortK?`aria-sort="${sortD<0?'descending':'ascending'}"`:''}><button data-k="${c.k}">${c.l}${c.k===sortK?(sortD<0?' ↓':' ↑'):''}</button></th>`).join('')+'</tr>';
+ t.tHead.innerHTML='<tr><th class="rk">#</th>'+cols.map(c=>`<th ${c.k===sortK?`aria-sort="${sortD<0?'descending':'ascending'}"`:''}><button data-k="${c.k}"${c.t?` title="${c.t}"`:''}>${c.l}${c.k===sortK?(sortD<0?' ↓':' ↑'):''}</button></th>`).join('')+'</tr>';
  const c=cols.find(c=>c.k===sortK);
  const rows=AT.slice().sort((a,b)=>{const x=c.v(a),y=c.v(b);return (typeof x==='string'?x.localeCompare(y,'fi'):x-y)*sortD});
  t.tBodies[0].innerHTML=rows.map((a,n)=>`<tr data-i="${a.o}" class="${a.o===sel?'on':''}"><td class="rk num">${n+1}</td>${cols.map(c=>`<td class="num">${c.h(a)}</td>`).join('')}</tr>`).join('');
