@@ -443,12 +443,12 @@ ts.addEventListener('change',()=>select(+ts.value));
 function drawCard(){
  ts.value=sel;const o=O[sel],a=AT.find(a=>a.o===sel),c=D.cards[sel];
  const names=o.names.map(n=>`${esc(n.name)} (${n.from===n.to?n.from:n.from+'–'+n.to})`).join(', ');
- const rows=S.map(s=>{const t=s.teams.find(t=>t.o===sel);return `<tr><td>${s.y}</td><td>${esc(t.name)}</td><td class="num">${t.w}–${t.l}</td><td class="num">${f(t.pf)}</td><td class="num">${t.seed}.</td><td class="num">${s.done?(t.place===1?'<span class="cup">1.</span>':t.place+'.'):'kesken'}</td><td class="num"><span class="${t.luck>0?'pos':'neg'}">${sg(t.luck,1)}</span></td></tr>`}).join('');
+ const rows=S.map(s=>{const t=s.teams.find(t=>t.o===sel);return `<tr><td>${s.y}</td><td>${esc(t.name)}</td><td class="num">${t.w}–${t.l}</td><td class="num">${f(t.pf)}</td><td class="num">${f(t.pa)}</td><td class="num">${t.seed}.</td><td class="num">${s.done?(t.place===1?'<span class="cup">1.</span>':t.place+'.'):'kesken'}</td><td class="num"><span class="${t.luck>0?'pos':'neg'}">${sg(t.luck,1)}</span></td></tr>`}).join('');
  const opp=(x,txt)=>`<strong>${txt}:</strong> ${esc(N(x.o))}, saldo ${x.w}–${x.l}`;
  $('card').innerHTML=`<div class="tcl"><div class="tch">${av(sel)}<div><h3>${esc(o.name)}</h3><p class="hd">@${esc(o.handle)}</p></div></div>${o.names.length>1?`<p class="hd">Aiemmat nimet: ${names}</p>`:''}
   <div class="kv"><div><b class="num">${a.titles}</b><span>mestaruutta</span></div><div><b class="num">${a.w}–${a.l}</b><span>runkosarja</span></div><div><b class="num">${f(a.avgPlace,1)}</b><span>keskisija</span></div><div><b class="num">${a.po}/${S.length}</b><span>playoffeihin</span></div></div>
   <div class="notes"><p><strong>Paras viikko:</strong> ${f(c.best.p)} vs ${esc(N(c.best.opp))}, ${when(c.best.s,c.best.wk,c.best.k)}</p><p><strong>Heikoin viikko:</strong> ${f(c.worst.p)} vs ${esc(N(c.worst.opp))}, ${when(c.worst.s,c.worst.wk,c.worst.k)}</p><p>${opp(c.nemesis,'Arkkivihollinen')}</p><p>${opp(c.victim,'Lempivastustaja')}</p><p><strong>Pisimmät putket:</strong> ${c.streak.w} voittoa ja ${c.streak.l} tappiota peräkkäin</p><p><strong>Viikon kovin</strong> ${a.hi} kertaa, <strong>viikon heikoin</strong> ${a.lo} kertaa</p></div></div>
-  <div class="tb scroll"><table class="seasons"><thead><tr><th>Kausi</th><th style="text-align:left">Nimi</th><th>V–T</th><th>PF</th><th>Runkos.</th><th>Lopuksi</th><th>Tuuri</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  <div class="tb scroll"><table class="seasons"><thead><tr><th>Kausi</th><th style="text-align:left">Nimi</th><th>V–T</th><th>PF</th><th>PA</th><th>Runkos.</th><th>Lopuksi</th><th>Tuuri</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 listeners.push(drawCard);drawCard();
 
